@@ -37,8 +37,10 @@ Include the behaviors in your shield `.dtsi` or keymap (both halves must see it)
 #include <behaviors/ota_dfu.dtsi>
 ```
 
-Then bind `&ota_dfu` / `&ser_dfu` to a key (or bind it from Studio; with
-`CONFIG_ZMK_STUDIO` the nodes are kept even when no keymap references them).
+Then bind `&ota_dfu` / `&ser_dfu` to a key, or bind it at runtime from ZMK
+Studio / DYA Studio. The nodes are always compiled (not `/omit-if-no-ref/`),
+because the peripheral half must have them even though its own build never
+references them: the central invokes them on the peripheral by device name.
 
 ## How it works
 

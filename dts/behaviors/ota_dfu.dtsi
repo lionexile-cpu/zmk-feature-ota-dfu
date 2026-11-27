@@ -4,15 +4,17 @@
  * SPDX-License-Identifier: MIT
  */
 
-#include <dt-bindings/zmk/behaviors.h>
 #include <dt-bindings/zmk/adafruit_dfu.h>
 
+/*
+ * These nodes are intentionally NOT /omit-if-no-ref/: the peripheral half
+ * never references them from its own keymap (Studio is central-only), but
+ * the central invokes them on the peripheral by device name when the key is
+ * on the peripheral side, so the peripheral must always have them compiled.
+ */
 / {
     behaviors {
         // Behavior can be invoked on peripherals, so name must be <= 8 characters.
-#if ZMK_BEHAVIOR_OMIT(OTA_DFU)
-        /omit-if-no-ref/
-#endif
         ota_dfu: otadfu {
             compatible = "zmk,behavior-adafruit-dfu";
             #binding-cells = <0>;
@@ -21,9 +23,6 @@
         };
 
         // Behavior can be invoked on peripherals, so name must be <= 8 characters.
-#if ZMK_BEHAVIOR_OMIT(SER_DFU)
-        /omit-if-no-ref/
-#endif
         ser_dfu: serdfu {
             compatible = "zmk,behavior-adafruit-dfu";
             #binding-cells = <0>;
