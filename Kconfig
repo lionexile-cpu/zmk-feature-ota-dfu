@@ -1,0 +1,20 @@
+# Copyright (c) 2026 bakajaan
+# SPDX-License-Identifier: MIT
+
+config ZMK_BEHAVIOR_ADAFRUIT_DFU
+	bool "Behaviors that reboot into an Adafruit nRF52 bootloader DFU mode"
+	default y
+	depends on DT_HAS_ZMK_BEHAVIOR_ADAFRUIT_DFU_ENABLED
+	depends on SOC_SERIES_NRF52X
+	help
+	  Provides the "zmk,behavior-adafruit-dfu" behavior. Pressing a key bound
+	  to it writes a magic value to NRF_POWER->GPREGRET and reboots the half
+	  where the key was pressed, so the Adafruit nRF52 bootloader starts in
+	  the selected DFU mode:
+
+	    0xA8  BLE OTA DFU (legacy Nordic SDK11 DFU service, "AdaDFU")
+	    0x4E  USB CDC serial-only DFU (no USB mass storage)
+	    0x57  UF2 (USB mass storage + CDC), same as &bootloader
+
+	  Include <behaviors/ota_dfu.dtsi> to get the ready-made &ota_dfu and
+	  &ser_dfu behaviors.

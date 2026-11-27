@@ -1,0 +1,6 @@
+name: zmk-feature-ota-dfu
+build:
+  cmake: .
+  kconfig: Kconfig
+  settings:
+    dts_root: .

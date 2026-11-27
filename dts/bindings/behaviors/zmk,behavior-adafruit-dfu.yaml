@@ -1,0 +1,18 @@
+# Copyright (c) 2026 bakajaan
+# SPDX-License-Identifier: MIT
+
+description: |
+  Reboot the half where the key was pressed into an Adafruit nRF52
+  bootloader DFU mode by writing a magic value to NRF_POWER->GPREGRET.
+
+compatible: "zmk,behavior-adafruit-dfu"
+
+include: zero_param.yaml
+
+properties:
+  magic:
+    type: int
+    required: true
+    description: |
+      GPREGRET magic value. See <dt-bindings/zmk/adafruit_dfu.h>
+      (0xA8 = BLE OTA DFU, 0x4E = USB serial-only DFU, 0x57 = UF2).
